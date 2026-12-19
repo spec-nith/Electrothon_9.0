@@ -24,25 +24,29 @@
 }
 
 .heading {
-  margin: 0 0 clamp(40px, 5.5vw, 68px);
+  margin: 0 0 clamp(36px, 5.5vw, 68px);
   text-align: center;
-  font-size: clamp(28px, 4vw, 48px);
+  font-size: clamp(24px, 4vw, 48px);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: #ffffff;
+  overflow-wrap: break-word;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: clamp(220px, 24vw, 280px) minmax(0, 1fr);
+  gap: clamp(24px, 4.5vw, 72px);
   align-items: start;
+  width: 100%;
 }
 
 /* Left Category Rope Column */
 .categoryCol {
   position: relative;
+  min-width: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
   padding: 36px 0;
@@ -169,6 +173,8 @@
 
 /* Right Accordion Column */
 .faqCol {
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -177,6 +183,8 @@
 
 .card {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border-radius: 12px;
   background-color: #0a192b;
   border: 1px solid rgba(255, 255, 255, 0.65);
@@ -230,6 +238,8 @@
 
 .questionText {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .chevronWrap {
@@ -272,18 +282,19 @@
   color: rgba(226, 232, 240, 0.9);
   font-size: clamp(0.92rem, 1.1vw, 1rem);
   line-height: 1.65;
+  overflow-wrap: break-word;
 }
 
 /* Responsive Tablet & Mobile */
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
   .categoryCol {
     padding: 0;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .ropeBackdrop {
@@ -292,30 +303,29 @@
 
   .categoryList {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    overflow-x: auto;
-    gap: 14px;
-    padding: 8px 4px 12px;
-    scrollbar-width: thin;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 0;
   }
 
   .plaque {
     min-width: auto;
     padding: 10px 20px;
     font-size: 0.98rem;
-    flex-shrink: 0;
   }
 
   .plaqueActive {
     min-width: auto;
     padding: 11px 24px;
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     transform: scale(1.04);
   }
 
   .faqCol {
     padding-top: 0;
+    padding-left: 6px;
   }
 
   .questionBtn {
@@ -324,6 +334,59 @@
 
   .answerInner {
     padding: 0 18px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: clamp(52px, 10vw, 72px) 16px;
+  }
+
+  .heading {
+    margin-bottom: 28px;
+    font-size: clamp(22px, 6.2vw, 32px);
+  }
+
+  .categoryList {
+    gap: 10px;
+  }
+
+  .plaque {
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    border-radius: 16px;
+  }
+
+  .plaqueActive {
+    padding: 10px 20px;
+    font-size: 0.98rem;
+    transform: scale(1.03);
+  }
+
+  .faqCol {
+    gap: 16px;
+    padding-left: 4px;
+  }
+
+  .card {
+    box-shadow: -4px 6px 0px #3d261c;
+  }
+
+  .card:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow:
+      -5px 8px 0px #4c2f23,
+      0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .questionBtn {
+    padding: 15px 16px;
+    gap: 12px;
+    font-size: 0.96rem;
+  }
+
+  .answerInner {
+    padding: 0 16px 16px;
   }
 }
 

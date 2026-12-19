@@ -315,6 +315,38 @@
   display: block;
 }
 
+.editionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 11px 22px;
+  border-radius: 8px;
+  background-color: #2f6df6;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(47, 109, 246, 0.35);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.editionBtn:hover,
+.editionBtn:focus-visible {
+  background-color: #3b7bff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(59, 123, 255, 0.45);
+}
+
+.editionBtn:active {
+  transform: translateY(0);
+}
+
 .copyright {
   margin-top: clamp(40px, 5vw, 56px);
   padding-top: 16px;

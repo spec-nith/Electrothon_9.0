@@ -10,10 +10,14 @@ const cinzel = Cinzel({ subsets: ["latin"], weight: "700", display: "swap" });
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const RESOURCES_LINKS = [
-  { label: "SPEC NITH", href: "#" },
-  { label: "Code of Conduct", href: "#" },
-  { label: "MLH Code of Conduct", href: "#" },
-  { label: "Hacker Guide", href: "#" },
+  { label: "SPEC NITH", href: "https://spec.nith.ac.in/", external: true },
+  {
+    label: "Code of Conduct",
+    href: "https://electrothon-9-0-codeofconduct.vercel.app/",
+    external: true,
+  },
+  { label: "MLH Code of Conduct", href: "#", external: false },
+  { label: "Hacker Guide", href: "#", external: false },
 ];
 
 const ADDRESS_LINKS = [
@@ -321,9 +325,20 @@ export default function ContactFooter() {
               <ul className={styles.linkList}>
                 {RESOURCES_LINKS.map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className={styles.footerLink}>
-                      {item.label}
-                    </Link>
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.footerLink}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link href={item.href} className={styles.footerLink}>
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -359,6 +374,14 @@ export default function ContactFooter() {
                   </a>
                 ))}
               </div>
+              <a
+                href="https://electrothon-8-0.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.editionBtn}
+              >
+                ELECTROTHON 8.0
+              </a>
             </div>
           </div>
 
