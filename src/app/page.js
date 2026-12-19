@@ -1,4 +1,3 @@
-import Themes from "@/components/Themes/Themes";
 import MainPage from "@/components/MainPage/MainPage";
 import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
@@ -12,7 +11,6 @@ export default function Home() {
   return (
     <>
       <MainPage />
-      <Themes />
       <EventsGalleryLoader />
       <RunOfShowLoader />
       <Sponsors />
