@@ -76,7 +76,7 @@ function OrganizerCard({ item }: { item: OrganizerItem }) {
           <p className="organizer-card-name" title={item.name}>
             {item.name}
           </p>
-          <span className="organizer-card-role">ORGANISER</span>
+          <span className="organizer-card-role">ORGANIZER</span>
         </footer>
       </div>
     </article>
